@@ -1,0 +1,10 @@
+{
+  "name": "email-spoof-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple learning tool to check if an email is spoofed, using pasted raw headers.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

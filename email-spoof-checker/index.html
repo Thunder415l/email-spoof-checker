@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Spoof Checker for Learners</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Email Spoof Checker</h1>
+    <p class="sub">A simple practice tool for Mr Thunder. Paste email headers and learn why an email may be fake.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">1. Paste the email</h2>
+      <p class="hint">Paste raw email headers or a full raw email. In your mail app, use "Show original" or "View source" to copy it.</p>
+      <label class="sr-only" for="raw-input">Raw email headers</label>
+      <textarea id="raw-input" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off"
+        placeholder="Paste here, for example:&#10;From: Someone &lt;someone@example.com&gt;&#10;Authentication-Results: ..."></textarea>
+
+      <div class="row">
+        <button id="check-btn" class="btn primary" type="button">Check email</button>
+        <button id="clear-btn" class="btn" type="button">Clear</button>
+      </div>
+
+      <div class="row">
+        <label class="btn file-btn">Open email file (.eml)<input id="file-input" type="file" accept=".eml,.txt" hidden></label>
+        <button id="download-btn" class="btn" type="button" disabled>Download report</button>
+      </div>
+      <p class="hint tip">Tip: press Ctrl+Enter (or Command+Enter on Mac) to check.</p>
+
+      <h3 class="samples-title">Try a sample email</h3>
+      <div class="row samples">
+        <button class="btn sample" type="button" data-sample="spoofed">Sample: spoofed</button>
+        <button class="btn sample" type="button" data-sample="suspicious">Sample: suspicious</button>
+        <button class="btn sample" type="button" data-sample="genuine">Sample: genuine</button>
+      </div>
+      <p id="input-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="result" class="card" aria-live="polite" hidden>
+      <h2>2. Result</h2>
+
+      <div id="verdict" class="verdict">
+        <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+        <div>
+          <p id="verdict-label" class="verdict-label"></p>
+          <p id="verdict-reason" class="verdict-reason"></p>
+        </div>
+      </div>
+
+      <div id="summary" class="summary"></div>
+
+      <h3>Checks</h3>
+      <ul id="checks" class="checks"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>This tool only reads the text you paste. It has no mail connection. Results are a learning aid, not proof.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
