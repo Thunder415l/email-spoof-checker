@@ -3,4 +3,4 @@ services:
     runtime: static
     name: email-spoof-checker
     buildCommand: "true"
-    staticPublishPath: .
+    staticPublishPath: ./email-spoof-checker 
